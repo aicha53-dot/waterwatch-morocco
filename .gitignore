@@ -20,3 +20,7 @@ mlruns/
 # Fichiers systeme
 .DS_Store
 Thumbs.db
+
+# Base locale MLflow et artefacts
+mlflow.db*
+mlartifacts/

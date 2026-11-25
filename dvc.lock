@@ -17,3 +17,19 @@ stages:
       hash: md5
       md5: ca8d448a5c9e009179f3681fb36adaee
       size: 44412
+  features:
+    cmd: python scripts/build_features.py
+    deps:
+    - path: data/processed/barrages_tensift_2026.csv
+      hash: md5
+      md5: ca8d448a5c9e009179f3681fb36adaee
+      size: 44412
+    - path: scripts/build_features.py
+      hash: md5
+      md5: d0fdb226e5e7bc1e23b86d7a37e2575c
+      size: 2752
+    outs:
+    - path: data/features/forecast_j1.csv
+      hash: md5
+      md5: db38de455bf0eea5832090991f2f1d7b
+      size: 49206

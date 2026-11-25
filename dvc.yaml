@@ -6,3 +6,10 @@ stages:
     - scripts/prepare_data.py
     outs:
     - data/processed/barrages_tensift_2026.csv
+  features:
+    cmd: python scripts/build_features.py
+    deps:
+    - data/processed/barrages_tensift_2026.csv
+    - scripts/build_features.py
+    outs:
+    - data/features/forecast_j1.csv
