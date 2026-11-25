@@ -33,3 +33,23 @@ stages:
       hash: md5
       md5: db38de455bf0eea5832090991f2f1d7b
       size: 49206
+  train-production:
+    cmd: python scripts/train_production.py
+    deps:
+    - path: data/features/forecast_j1.csv
+      hash: md5
+      md5: db38de455bf0eea5832090991f2f1d7b
+      size: 49206
+    - path: scripts/train_production.py
+      hash: md5
+      md5: 64ce81db6cdb7f6a4970336732e3bcce
+      size: 2594
+    outs:
+    - path: models/metadata.json
+      hash: md5
+      md5: 6d6c245be107723737042cc0d84f0b79
+      size: 596
+    - path: models/ridge_delta_j1.joblib
+      hash: md5
+      md5: eed81fd7dd90e60faaa6bb917d557f63
+      size: 3313

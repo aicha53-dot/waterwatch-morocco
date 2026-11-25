@@ -13,3 +13,11 @@ stages:
     - scripts/build_features.py
     outs:
     - data/features/forecast_j1.csv
+  train-production:
+    cmd: python scripts/train_production.py
+    deps:
+    - data/features/forecast_j1.csv
+    - scripts/train_production.py
+    outs:
+    - models/metadata.json
+    - models/ridge_delta_j1.joblib
