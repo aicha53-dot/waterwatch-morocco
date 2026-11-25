@@ -128,7 +128,12 @@ def main():
                 "taux_predit_pct",
                 "prediction_valide"
             ]
-        ].round(3).to_string(index=False)
+        ].round({
+            "reserve_j0": 3,
+            "variation_predite_mm3": 3,
+            "reserve_predite_mm3": 3,
+            "taux_predit_pct": 3,
+        }).to_string(index=False)
     )
 
     print(f"\nResultats sauvegardes : {OUTPUT}")

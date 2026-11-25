@@ -1,0 +1,49 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - type: bind
+        source: ./data/processed/barrages_tensift_2026.csv
+        target: /app/data/processed/barrages_tensift_2026.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./models/ridge_delta_j1.joblib
+        target: /app/models/ridge_delta_j1.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./models/metadata.json
+        target: /app/models/metadata.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      WATERWATCH_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - type: bind
+        source: ./data/processed/barrages_tensift_2026.csv
+        target: /app/data/processed/barrages_tensift_2026.csv
+        read_only: true
+        bind:
+          create_host_path: false

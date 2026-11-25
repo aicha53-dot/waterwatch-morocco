@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements-api.txt
+!requirements-dashboard.txt
+!api/
+!api/*.py
+!dashboard/
+!dashboard/*.py
+!.streamlit/
+!.streamlit/config.toml

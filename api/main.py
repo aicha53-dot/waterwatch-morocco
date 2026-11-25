@@ -94,9 +94,10 @@ def get_barrages():
 @app.post("/predict")
 def predict(request: PredictionRequest):
     df = charger_donnees()
-    modele, metadata = charger_modele()
 
     barrage = request.barrage.strip()
+    if not barrage:
+        raise HTTPException(status_code=422, detail="Nom de barrage vide")
 
     historique = (
         df[df["barrage"] == barrage]
@@ -128,6 +129,8 @@ def predict(request: PredictionRequest):
         )
 
     reserves = historique["reserve_mm3"].tolist()
+    if not all(math.isfinite(reserve) for reserve in reserves):
+        raise HTTPException(status_code=422, detail="Reserve observee invalide")
 
     reserve_j_m2 = float(reserves[0])
     reserve_j_m1 = float(reserves[1])
@@ -153,6 +156,7 @@ def predict(request: PredictionRequest):
         "moyenne_3j": sum(reserves) / 3
     }])
 
+    modele, metadata = charger_modele()
     variables = metadata["features"]
 
     delta = float(
@@ -161,13 +165,12 @@ def predict(request: PredictionRequest):
 
     reserve_predite = reserve_j0 + delta
 
-    if not math.isfinite(reserve_predite):
+    taux_predit = reserve_predite / capacite * 100
+    if not math.isfinite(reserve_predite) or not math.isfinite(taux_predit):
         raise HTTPException(
             status_code=500,
             detail="Prediction numerique invalide"
         )
-
-    taux_predit = reserve_predite / capacite * 100
 
     valide = 0 <= reserve_predite <= capacite
 
