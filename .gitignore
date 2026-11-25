@@ -1,0 +1,22 @@
+
+# Environnement Python
+.venv/
+venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Fichiers sensibles
+.env
+.env.*
+!.env.example
+
+# Artefacts locaux MLflow
+mlruns/
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db

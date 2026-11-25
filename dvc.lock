@@ -1,0 +1,19 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python scripts/prepare_data.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 1b466cf60e9b61a4f48acefdb5c97041.dir
+      size: 3981022
+      nfiles: 3
+    - path: scripts/prepare_data.py
+      hash: md5
+      md5: da8c5de4680d533f7623690762a37a98
+      size: 5530
+    outs:
+    - path: data/processed/barrages_tensift_2026.csv
+      hash: md5
+      md5: ca8d448a5c9e009179f3681fb36adaee
+      size: 44412
